@@ -21,3 +21,13 @@ export const COUNT_FIELDS = {
   replies: "reply_count",
   bookmarks: "bookmark_count",
 };
+
+// The box around one post on screen.
+export const POST_ELEMENT = "article";
+
+// Links inside a post that contain its ID, best first.
+export const POST_LINKS = [
+  'a[id$="-time"][href*="/status/"]', // new layout: the post's time
+  'a[href*="/status/"]:has(time)', // old layout: the post's time
+  'a[href*="/status/"][href$="/analytics"]', // the view count, for posts that show no time
+];
