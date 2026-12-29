@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "TweetIQ",
+  "version": "0.1.0",
+  "description": "Shows and explains engagement numbers on posts in your X feed.",
+  "minimum_chrome_version": "111",
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["page/main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["bridge/bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
