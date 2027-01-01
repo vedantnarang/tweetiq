@@ -31,3 +31,6 @@ export const POST_LINKS = [
   'a[href*="/status/"]:has(time)', // old layout: the post's time
   'a[href*="/status/"][href$="/analytics"]', // the view count, for posts that show no time
 ];
+
+// The row of reply, repost and like buttons. Our line goes right below it.
+export const ACTION_BAR = '[role="group"]';
