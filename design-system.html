@@ -1,0 +1,474 @@
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TweetIQ • Design system</title>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Khand&display=swap"
+  />
+  <style>
+    @font-face {
+      font-family: Array;
+      src: url(https://cdn.fontshare.com/wf/4QBZHM3FOPYBI67YBLLWZV6ZYIUQTKEE/RXSUFPNEA6YXGQDMHMP3OODY6UWXRJBM/C6VM2RT4EU2NNT5XZWVYHR7WOIOGM4EU.woff2)
+        format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      --bg: #292737;
+      --fg: #DFEFA9;
+      --rule: #63675B;
+    }
+    * {
+      box-sizing: border-box;
+      font-weight: 400;
+    }
+    body {
+      margin: auto;
+      width: min(1120px, 90%);
+      background: var(--bg);
+      color: var(--fg);
+      font:
+        400 20px/1.4 Khand,
+        "Arial Narrow",
+        sans-serif;
+      font-synthesis: none;
+    }
+    header,
+    nav,
+    footer,
+    .line,
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      padding: 20px 0;
+    }
+    nav {
+      gap: 28px;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 5px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    :focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+    small,
+    header span,
+    dt {
+      font:
+        400 16px/1.25 Khand,
+        sans-serif;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    section,
+    .row,
+    footer,
+    .line {
+      border-top: 1px solid var(--rule);
+    }
+    section {
+      padding: 40px 0 64px;
+    }
+    h1,
+    h2,
+    h3,
+    p,
+    dl,
+    dd {
+      margin: 0;
+    }
+    h1,
+    .array {
+      font-family: Array, monospace;
+      line-height: 1.05;
+    }
+    h1 {
+      font-size: clamp(48px, 16vw, 200px);
+      margin: 32px 0 48px;
+    }
+    h2 {
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+    h3 {
+      font-size: 32px;
+      line-height: 1.125;
+    }
+    p {
+      max-width: 52ch;
+      margin-top: 12px;
+    }
+    .grid,
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .row {
+      padding: 28px 0;
+      align-items: center;
+    }
+    .row:last-child {
+      padding-bottom: 0;
+    }
+    .sample {
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 1.1;
+    }
+    .inverse {
+      background: var(--fg);
+      color: var(--bg);
+    }
+    .swatches {
+      gap: 0;
+      border: 1px solid var(--fg);
+    }
+    article {
+      padding: clamp(20px, 3vw, 40px);
+      min-width: 0;
+    }
+    article h3 {
+      font-size: clamp(44px, 6vw, 80px);
+      margin: 40px 0 16px;
+    }
+    code {
+      font: 14px/1.6 monospace;
+      overflow-wrap: anywhere;
+    }
+    button {
+      background: transparent;
+      color: inherit;
+      border: 1px solid;
+      padding: 6px 16px;
+      min-height: 44px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      box-shadow: inset 0 0 0 1px;
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+    .line {
+      margin-top: 24px;
+      padding-top: 20px;
+    }
+    .hero {
+      position: relative;
+    }
+    .mark {
+      position: absolute;
+      right: 0;
+      top: 40px;
+      width: 104px;
+      height: 32px;
+      background: radial-gradient(circle, var(--fg) 2px, transparent 2.5px) 0
+        0/8px 8px;
+    }
+    [contenteditable] {
+      overflow-wrap: anywhere;
+      cursor: text;
+    }
+    dd {
+      margin: 4px 0 20px;
+    }
+    .popup {
+      border: 1px solid;
+      padding: 24px;
+      width: min(100%, 390px);
+      align-self: start;
+    }
+    .popup h3 {
+      font-size: 44px;
+      margin-bottom: 24px;
+    }
+    label {
+      cursor: pointer;
+      min-height: 44px;
+      flex-wrap: nowrap;
+    }
+    input {
+      appearance: none;
+      border: 2px solid currentColor;
+      color: inherit;
+      border-radius: 18px;
+      min-width: 48px;
+      height: 28px;
+      margin: 0;
+      cursor: pointer;
+      padding: 4px;
+    }
+    input:before {
+      content: "";
+      display: block;
+      width: 16px;
+      height: 16px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    input:checked {
+      background: var(--fg);
+    }
+    input:checked:before {
+      background: var(--bg);
+      transform: translateX(20px);
+    }
+    output {
+      font-size: 16px;
+    }
+    @media (max-width: 740px) {
+      .grid,
+      .row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .swatches {
+        gap: 0;
+      }
+      nav {
+        gap: 16px;
+      }
+      .mark {
+        width: 48px;
+        height: 16px;
+        top: 46px;
+      }
+      section {
+        padding-bottom: 40px;
+      }
+      h1 {
+        font-size: 15vw;
+      }
+    }
+    @media print {
+      body {
+        print-color-adjust: exact;
+      }
+      button,
+      nav {
+        display: none;
+      }
+      .row,
+      article,
+      .popup {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <header id="top">
+    <span>TweetIQ &nbsp; / &nbsp; Design system &nbsp; 1.0</span>
+    <nav>
+      <a href="#type">Typography</a><a href="#colour">Colour</a
+      ><a href="#usage">Application</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <small>00 &nbsp; / &nbsp; The pairing</small>
+      <div class="mark"></div>
+      <h1>TweetIQ</h1>
+      <div class="grid">
+        <div>
+          <h3>Array Regular + Khand Regular</h3>
+          <p>
+            Use Array for the name. Switch to Khand as soon as the reader needs
+            to follow a sentence, compare numbers or change a setting.
+          </p>
+        </div>
+        <div class="inverse" style="padding: 24px">
+          <small>Reading sample &nbsp; / &nbsp; Khand 20</small>
+          <p>
+            Which posts started a conversation? Compare replies with views to
+            see where readers paused to respond.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="type">
+      <small>01 &nbsp; / &nbsp; Typography</small>
+      <h2>Two voices at weight 400</h2>
+      <p>Click either large sample to try your own text.</p>
+      <div class="row">
+        <div
+          class="sample array"
+          contenteditable="plaintext-only"
+          aria-label="Array sample"
+          spellcheck="false"
+        >
+          Array
+        </div>
+        <div>
+          <h3>Array Regular</h3>
+          <p>
+            Keep the dotted letters large and the line short. Use 44px in the
+            popup and 64–96px on covers. Leave at least half a capital letter’s
+            height clear on each side.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div
+          class="sample"
+          contenteditable="plaintext-only"
+          aria-label="Khand sample"
+          spellcheck="false"
+        >
+          Khand 0123
+        </div>
+        <div>
+          <h3>Khand Regular</h3>
+          <p>
+            Use the narrow letterforms for reading and controls. Keep normal
+            tracking in sentences. Align counts to the right when comparing
+            rows.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Post engagement</h3>
+        <div>
+          Section heading · 32 / 36px<br />Use sentence case and name the
+          content below.
+        </div>
+      </div>
+      <div class="row">
+        <div>Show engagement under posts</div>
+        <div>
+          Body and controls · 20 / 28px<br />Keep paragraphs to roughly 45–60
+          characters per line where space allows.
+        </div>
+      </div>
+      <div class="row">
+        <small>Updated today</small>
+        <div>
+          Metadata · 16 / 20px<br />Reserve capitals and 0.09em tracking for
+          brief labels.
+        </div>
+      </div>
+    </section>
+    <section id="colour">
+      <small>02 &nbsp; / &nbsp; Colour</small>
+      <h2>Ink and lime</h2>
+      <div class="grid swatches">
+        <article>
+          <small>Ink &nbsp; / &nbsp; Background</small>
+          <h3>#292737</h3>
+          <code>--bg</code>
+          <p>
+            Use Ink across the reading surface and inside filled Lime controls.
+          </p>
+          <div class="line">
+            <button>Copy hex</button
+            ><span class="array" style="font-size: 44px">Aa</span>
+          </div>
+        </article>
+        <article class="inverse">
+          <small>Lime &nbsp; / &nbsp; Foreground</small>
+          <h3>#DFEFA9</h3>
+          <code>--fg</code>
+          <p>
+            Use Lime for text, icons and focus rings. Fill a single primary
+            action or featured passage.
+          </p>
+          <div class="line">
+            <button>Copy hex</button
+            ><span class="array" style="font-size: 44px">Aa</span>
+          </div>
+        </article>
+      </div>
+      <div class="grid" style="margin-top: 28px">
+        <div>
+          <h3>11.85 ∶ 1 contrast</h3>
+          <p>
+            The solid pair clears the WCAG AAA threshold for normal text in
+            either direction.
+          </p>
+        </div>
+        <div>
+          <h3>Emphasis without more colours</h3>
+          <p>
+            Use size and spacing for hierarchy. Underline links. A 32% Lime mix
+            over Ink is reserved for decorative dividers. Keep essential edges
+            solid.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="usage">
+      <small>03 &nbsp; / &nbsp; Application</small>
+      <h2>Extension popup</h2>
+      <div class="grid">
+        <div class="popup">
+          <h3 class="array">TweetIQ</h3>
+          <label
+            >Show engagement under posts<input
+              type="checkbox"
+              role="switch"
+              checked /></label
+          ><output aria-live="polite">On · Preview only</output>
+        </div>
+        <dl>
+          <dt>Spacing</dt>
+          <dd>
+            Start with a 4px unit. Allow 8px between related lines, 16px between
+            controls and 24px around the popup.
+          </dd>
+          <dt>Interaction</dt>
+          <dd>
+            Try the switch with a click or the Space key. The thumb moves and
+            the label confirms the state. Tab to see the 2px focus ring.
+          </dd>
+          <dt>Narrow layouts</dt>
+          <dd>
+            Wrap the label before shrinking the type. Keep the switch at its
+            full width and make the entire row clickable.
+          </dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span
+      >Fonts from
+      <a href="https://www.fontshare.com/fonts/array">Fontshare</a> and
+      <a href="https://fonts.google.com/specimen/Khand">Google Fonts</a></span
+    ><a href="#top">Back to top ↑</a>
+  </footer>
+  <script>
+    document.querySelectorAll("button").forEach(
+      (button) =>
+        (button.onclick = async () => {
+          const code = button.closest("article").querySelector("h3");
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = "Copied";
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+            button.textContent = "Press Ctrl+C";
+          }
+          setTimeout(() => (button.textContent = "Copy hex"), 2200);
+        }),
+    );
+    document.querySelector("input").onchange = (e) =>
+      (document.querySelector("output").textContent =
+        (e.target.checked ? "On" : "Off") + " · Preview only");
+  </script>
+</html>

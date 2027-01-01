@@ -1,0 +1,51 @@
+@font-face {
+  font-family: TweetIQArray;
+  src: url("../fonts/Array-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: TweetIQKhand;
+  src: url("../fonts/Khand-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+.tweetiq-summary {
+  --ink: #292737;
+  --lime: #DFEFA9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--lime);
+  font: 400 16px/20px TweetIQKhand, "Arial Narrow", sans-serif;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+
+.tweetiq-summary > .tweetiq-brand {
+  font: 400 24px/28px TweetIQArray, monospace;
+  border-right: 1px solid #63675B;
+  padding-right: 12px;
+}
+
+.tweetiq-summary > .tweetiq-level {
+  padding: 0 6px;
+  border-radius: 3px;
+}
+
+.tweetiq-summary > [data-level="High"] {
+  color: var(--ink);
+  background: var(--lime);
+}
+
+.tweetiq-summary > [data-level="Average"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
