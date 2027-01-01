@@ -1,11 +1,58 @@
+:root {
+  color-scheme: light dark;
+}
+
 body {
   width: 280px;
   margin: 0;
   padding: 16px;
+  box-sizing: border-box;
   font: 14px/1.5 system-ui, sans-serif;
 }
 
 h1 {
-  margin: 0;
+  margin: 0 0 8px;
   font-size: 16px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+/* A checkbox drawn as a switch: the box is the track, ::before is the knob. */
+input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: rgb(113, 118, 123);
+  cursor: pointer;
+}
+
+input::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+}
+
+input:checked {
+  background: rgb(0, 150, 100);
+}
+
+input:checked::before {
+  transform: translateX(16px);
+}
+
+input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
