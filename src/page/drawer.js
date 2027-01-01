@@ -3,9 +3,9 @@ import { ACTION_BAR, POST_ELEMENT } from "./selectors.js";
 
 // Highest first. A post gets the first label whose minimum percentage it reaches.
 const LABELS = [
-  { name: "High", min: 3, color: "rgb(0, 150, 100)" },
-  { name: "Average", min: 1, color: "inherit" },
-  { name: "Low", min: 0, color: "inherit" },
+  { name: "High", min: 3 },
+  { name: "Average", min: 1 },
+  { name: "Low", min: 0 },
 ];
 
 const shortNumber = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
@@ -18,12 +18,11 @@ export function describe(counts) {
   const engagements = counts.likes + counts.reposts + counts.replies + counts.bookmarks;
   // Round before picking the label, so "3%" is never called Average.
   const percent = Math.round((engagements / counts.views) * 1000) / 10;
-  const { name, color } = LABELS.find(({ min }) => percent >= min);
+  const { name } = LABELS.find(({ min }) => percent >= min);
 
   return {
     rate: percent === 0 && engagements > 0 ? "<0.1%" : `${percent}%`,
     label: name,
-    color,
     views: shortNumber.format(counts.views),
     explanation:
       `${fullNumber.format(engagements)} likes, reposts, replies and bookmarks` +
@@ -56,17 +55,28 @@ export function draw(element, counts) {
 
 function createLine() {
   const line = document.createElement("div");
-  line.style.cssText =
-    "margin-top: 8px; color: rgb(113, 118, 123); font: 13px/16px TwitterChirp, system-ui, sans-serif;";
+  line.className = "tweetiq-summary";
+  line.dir = "ltr";
   return line;
 }
 
-function fillLine(line, { rate, label, color, views, explanation }) {
-  const labelText = document.createElement("span");
-  labelText.textContent = label;
-  labelText.style.color = color;
-  line.replaceChildren(`${rate} engagement · `, labelText, ` · ${views} views`);
-  line.title = explanation; // Shown when you hover over the line.
+function fillLine(line, { rate, label, views, explanation }) {
+  const brand = document.createElement("span");
+  brand.className = "tweetiq-brand";
+  brand.textContent = "TweetIQ";
+
+  const metric = document.createElement("span");
+  metric.textContent = `${rate} engagement`;
+
+  const level = document.createElement("span");
+  level.className = "tweetiq-level";
+  level.dataset.level = label;
+  level.textContent = label;
+
+  const audience = document.createElement("span");
+  audience.textContent = `${views} views`;
+  line.replaceChildren(brand, metric, level, audience);
+  line.title = explanation;
 }
 
 function placeLine(element, line) {
