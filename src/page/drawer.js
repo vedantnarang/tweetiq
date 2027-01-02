@@ -1,4 +1,4 @@
-// Draws counts and labels under each post.
+// Draws views and engagement under each post.
 import { ACTION_BAR, POST_ELEMENT } from "./selectors.js";
 
 // Highest first. A post gets the first label whose minimum percentage it reaches.
@@ -60,22 +60,8 @@ function createLine() {
   return line;
 }
 
-function fillLine(line, { rate, label, views, explanation }) {
-  const brand = document.createElement("span");
-  brand.className = "tweetiq-brand";
-  brand.textContent = "TweetIQ";
-
-  const metric = document.createElement("span");
-  metric.textContent = `${rate} engagement`;
-
-  const level = document.createElement("span");
-  level.className = "tweetiq-level";
-  level.dataset.level = label;
-  level.textContent = label;
-
-  const audience = document.createElement("span");
-  audience.textContent = `${views} views`;
-  line.replaceChildren(brand, metric, level, audience);
+function fillLine(line, { rate, views, explanation }) {
+  line.textContent = `${views} views · ${rate} engagement`;
   line.title = explanation;
 }
 
